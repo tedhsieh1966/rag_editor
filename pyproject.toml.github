@@ -1,0 +1,38 @@
+# pyproject.toml.github
+#
+# This is the PUBLIC version for GitHub publishing.
+# It replaces local [tool.uv.sources] paths with pre-compiled wheel URLs
+# hosted on https://github.com/tedhsieh1966/wofa-dist/releases
+#
+# WHEN TO UPDATE:
+#   Each time you bump a library version and re-run that library's build_whl.bat,
+#   update the corresponding URL below with the new version and new wheel filename.
+#
+# HOW TO USE:
+#   Run publish_github.bat — it swaps this file in as pyproject.toml before pushing,
+#   then restores your local pyproject.toml afterward.
+
+[project]
+name = "rag_editor"
+version = "0.1.0"
+description = "RAG Editor & Tester"
+authors = [
+    {name = "Ted Hsieh", email = "ted1966@gmail.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "customtkinter>=5.2.2",
+    "pyinstaller>=6.19.0",
+    # --- Private libraries (pre-compiled wheels, hosted on tedhsieh1966/wofa-dist) ---
+    # Update these URLs each time you release a new library version via build_whl.bat.
+    "py_libraries @ https://github.com/tedhsieh1966/wofa-dist/releases/download/py-libraries-v1.0.3/py_libraries-1.0.3-cp313-cp313-win_amd64.whl",
+    "py_llm_api @ https://github.com/tedhsieh1966/wofa-dist/releases/download/py-llm-api-v1.0.3/py_llm_api-1.0.3-cp313-cp313-win_amd64.whl",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# No [tool.uv.sources] — wheel URLs in dependencies replace local paths above.

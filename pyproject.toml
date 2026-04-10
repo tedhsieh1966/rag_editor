@@ -1,0 +1,21 @@
+[project]
+name = "rag_editor"
+version = "0.1.0"
+description = "RAG Editor & Tester"
+authors = [
+    {name = "Ted Hsieh", email = "ted1966@gmail.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+     "customtkinter>=5.2.2",
+     "py_libraries",
+     'py_llm_api',
+     "pyinstaller>=6.19.0",
+]
+
+[tool.uv.sources]
+# 這裡的路徑是相對於 pyproject.toml 所在的專案根目錄
+py_libraries = { path = "../../Library/python/py_libraries", editable = true }
+py_llm_api = { path = "../../Library/python/py_llm_api", editable = true }
